@@ -577,22 +577,6 @@ const PLANES_CAMPANA_INFO = [
       `Publicitamos tu campaña con dos historias en el Instagram de Indómita.`,
       `Notificación directa en formato invitación: durante las dos semanas buscamos activamente nuevos reseñadores según la escala de tu auditoría (por ejemplo: primero 70% de confiabilidad, 1.500 seguidores y 70% de match; luego 70% de match y 70% de confiabilidad; luego 70% de match).`
     ]
-  },
-  {
-    id: 'refine',
-    nombre: 'Refine',
-    subtitulo: 'Evaluación profesional de tu libro',
-    habilitado: true,
-    precioArs: 23250,
-    precioUsd: 15,
-    descripcion: (libro) => `Dale a <strong>${libro}</strong> más posibilidades de conseguir reseñadores y llenar cupos. Refine es una evaluación profesional: revisamos tu sinopsis, tus tropes, tus géneros y el contenido del libro para que se vea mejor frente a los reseñadores, y te entregamos un análisis de portada y un informe de lectura de las primeras 10.000 palabras.`,
-    incluye: () => [
-      `Revisión individual de tu sinopsis, tropes y géneros, con cambios concretos para atraer más reseñadores.`,
-      `Análisis de tu portada hecho por un diseñador.`,
-      `Informe editorial de lectura de las primeras 10.000 palabras.`,
-      `Pensado para que tu libro consiga más reseñadores y más cupos llenos en la plataforma.`
-    ],
-    nota: 'Refine no incluye banners ni notificaciones: es una evaluación del libro. Lo vas a recibir por mail cuando esté listo.'
   }
 ];
 
@@ -2773,8 +2757,7 @@ function _renderBloqueCampanasSueltas(precios, cuponCampanaGratis, masElegida) {
       <p style="font-family:var(--fuente-titulo); font-size:15px; font-weight:700; color:var(--bordo); margin-bottom:10px;">¿Qué son Impulso y Complete?</p>
       <p style="font-size:13px; color:var(--gris-texto); margin-bottom:8px;">Son boosts de visibilidad para UNA campaña puntual — no afectan al resto de tus campañas.</p>
       <p style="font-size:13px; color:var(--gris-texto); margin-bottom:8px;"><strong>Impulso:</strong> le muestra tu campaña a reseñadores con 70% o más de compatibilidad de gustos con tu libro, para conseguir postulaciones más rápido y más afines. Se activa solo apenas lo usás.</p>
-      <p style="font-size:13px; color:var(--gris-texto); margin-bottom:8px;"><strong>Complete:</strong> le da a tu campaña prioridad de revisión manual del equipo (portada destacada, notificación directa a reseñadores compatibles, mayor visibilidad general). Lo activa el equipo, no es automático.</p>
-      <p style="font-size:13px; color:var(--gris-texto); margin:0;"><strong>Refine:</strong> evaluación profesional de tu libro: revisamos sinopsis, tropes, géneros y contenido, y te entregamos un análisis de portada y un informe de lectura de las primeras 10.000 palabras, para que consiga más reseñadores y llene más cupos. Podés sumarlo al comprar tu campaña o pack, o por separado desde "Impulsar campaña".</p>
+      <p style="font-size:13px; color:var(--gris-texto); margin:0;"><strong>Complete:</strong> le da a tu campaña prioridad de revisión manual del equipo (portada destacada, notificación directa a reseñadores compatibles, mayor visibilidad general). Lo activa el equipo, no es automático.</p>
     </div>
   `;
 }
@@ -2786,6 +2769,7 @@ function _renderBloqueCampanasSueltas(precios, cuponCampanaGratis, masElegida) {
  * configurado, no muestra nada.
  */
 function _htmlOfertaRefineCombo(tipo, precioBase, precioCombo, idCheck) {
+  return ''; // Refine discontinuado (dic 2026): ya no se ofrece el combo
   const ars = Number(precioCombo?.ars), usd = Number(precioCombo?.usd);
   if (!(ars > 0) && !(usd > 0)) return '';
   const extraArs = ars > 0 && Number(precioBase?.ars) > 0 ? ars - Number(precioBase.ars) : 0;
