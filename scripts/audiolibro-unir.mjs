@@ -37,12 +37,14 @@ async function subir(key, buf) {
   if (!res.ok) throw new Error(`R2 PUT ${key}: ${res.status} ${(await res.text()).slice(0, 200)}`);
 }
 
-function unirMp3(archivos, salida) {
+const VELOCIDAD = { pausada: 0.92, normal: 1, agil: 1.08 };
+
+function unirMp3(archivos, salida, velocidad) {
   const args = ["-y", "-hide_banner", "-loglevel", "error"];
   for (const a of archivos) args.push("-i", a);
   const entradas = archivos.map((_, i) => `[${i}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono[a${i}]`).join(";");
   const cadena = archivos.map((_, i) => `[a${i}]`).join("");
-  const filtro = `${entradas};${cadena}concat=n=${archivos.length}:v=0:a=1[c];[c]loudnorm=I=-19:TP=-1.5:LRA=11[out]`;
+  const filtro = `${entradas};${cadena}concat=n=${archivos.length}:v=0:a=1[c];[c]atempo=${VELOCIDAD[velocidad] || 1},loudnorm=I=-19:TP=-1.5:LRA=11[out]`;
   args.push("-filter_complex", filtro, "-map", "[out]", "-ar", "44100", "-ac", "1", "-b:a", "128k", salida);
   execFileSync("ffmpeg", args, { stdio: "inherit" });
   const dur = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", salida]).toString().trim();
@@ -63,7 +65,7 @@ async function unirCapitulo(pedido, cap) {
       archivos.push(f);
     }
     const salida = join(dir, "capitulo.mp3");
-    const duracion = unirMp3(archivos, salida);
+    const duracion = unirMp3(archivos, salida, pedido.velocidad);
     const key = `pedidos/${pedido.id}/capitulos/${String(cap.numero).padStart(3, "0")}.mp3`;
     await subir(key, readFileSync(salida));
     await patch("audiolibro_capitulos", `id=eq.${cap.id}`, { audio_path: key, duracion_seg: duracion, estado: "listo" });
@@ -74,7 +76,7 @@ async function unirCapitulo(pedido, cap) {
   }
 }
 
-const pedidos = await sb("audiolibro_pedidos?estado=eq.uniendo&select=id,titulo&order=created_at.asc");
+const pedidos = await sb("audiolibro_pedidos?estado=eq.uniendo&select=id,titulo,velocidad&order=created_at.asc");
 console.log(`Pedidos esperando unión: ${pedidos.length}`);
 let huboError = false;
 

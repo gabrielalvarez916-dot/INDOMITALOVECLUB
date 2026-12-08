@@ -7339,3 +7339,46 @@ img { max-width: 100%; display: block; }
   .bot-chat { max-height: 58vh; }
   .bot-msg { max-width: 96%; }
 }
+
+/* ── Asistente de audiolibro ─────────────────────────────── */
+.auda-modal { max-width: 620px; background: #FDFAF6; }
+.auda-modal [hidden] { display: none !important; }
+.auda-hero { background: var(--bordo); color: #FDFAF6; border-radius: 14px; padding: 22px 20px; margin-bottom: 14px; }
+.auda-hero h4 { font-family: var(--fuente-titulo); font-size: 22px; line-height: 1.3; margin: 0 0 6px; color: #FDFAF6; }
+.auda-hero p { margin: 0; font-size: 14px; color: var(--rosa); }
+.auda-pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 18px; }
+.auda-pasos div { border-top: 3px solid var(--gris-borde); padding-top: 6px; font-size: 11px; color: var(--gris-suave); }
+.auda-pasos div.hecho { border-color: #C4919A; color: var(--gris-medio); }
+.auda-pasos div.actual { border-color: var(--bordo); color: var(--bordo); font-weight: 700; }
+.auda-suave { display: block; font-size: 12px; color: var(--gris-medio); line-height: 1.6; }
+.auda-ayuda { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #C4919A; background: var(--blanco); color: var(--bordo); font-size: 11px; font-weight: 700; line-height: 1; cursor: pointer; padding: 0; margin-left: 4px; vertical-align: middle; }
+.auda-ayuda-caja { background: var(--rosa-claro); color: var(--bordo-oscuro); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin: 6px 0; }
+.auda-zona { display: block; position: relative; text-align: center; border: 1.5px dashed #C4919A; border-radius: 14px; background: var(--blanco); padding: 26px 16px; margin: 6px 0 8px; cursor: pointer; }
+.auda-zona:focus-within { border-color: var(--bordo); }
+.auda-zona input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.auda-zona strong { display: block; word-break: break-word; }
+.auda-precio { background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 14px; padding: 18px; text-align: center; }
+.auda-tachado { text-decoration: line-through; color: var(--gris-suave); font-size: 13px; margin-top: 8px; }
+.auda-monto { font-family: var(--fuente-titulo); font-size: 34px; color: var(--bordo); line-height: 1.3; }
+.auda-chip { display: inline-block; margin-top: 8px; background: var(--rosa-claro); color: var(--bordo); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
+.auda-feria { background: var(--rosa-claro); color: var(--bordo-oscuro); border-radius: 10px; padding: 10px 12px; margin-top: 12px; font-size: 13px; line-height: 1.5; text-align: left; }
+.auda-feria a { display: inline-block; font-weight: 700; color: var(--bordo); }
+.auda-feria ul { padding-left: 18px; }
+.auda-fila-dic { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 12px; padding: 8px; }
+.auda-opciones { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.auda-opcion { border: 1px solid var(--gris-borde); background: var(--blanco); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--gris-texto); }
+.auda-opcion.activa { background: var(--bordo); border-color: var(--bordo); color: var(--blanco); }
+#auda-voces { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.auda-voz { display: block; border: 2px solid var(--gris-borde); border-radius: 14px; background: var(--blanco); padding: 12px; cursor: pointer; }
+.auda-voz.activa { border-color: var(--bordo); background: var(--rosa-claro); }
+.auda-voz input { float: right; accent-color: var(--bordo); }
+.auda-voz audio { width: 100%; margin-top: 8px; height: 36px; }
+.auda-resumen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.auda-resumen div { background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 12px; padding: 10px; text-align: center; }
+.auda-resumen span { display: block; font-size: 11px; color: var(--gris-medio); }
+.auda-pedido { display: flex; align-items: center; gap: 10px; background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.auda-pedido-info { flex: 1; min-width: 0; }
+.auda-barra { height: 5px; background: var(--gris-borde); border-radius: 3px; margin-top: 6px; }
+.auda-barra i { display: block; height: 100%; background: var(--bordo); border-radius: 3px; }
+.auda-modal .modal-footer { flex-wrap: wrap; }
+.auda-modal .form-grupo { margin-bottom: 14px; }

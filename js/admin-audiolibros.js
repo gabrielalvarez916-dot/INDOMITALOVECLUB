@@ -140,7 +140,7 @@ function _audTarjetaPedido(p) {
     ${abierto ? `
     <div style="padding:12px 14px; border-top:1px solid #f0e8f4;">
       <p style="font-size:12px; color:#666; margin:0 0 8px;">
-        ${p.total_caracteres ? `${Number(p.total_caracteres).toLocaleString('es-AR')} caracteres · ` : ''}${caps.length} capítulo(s)${p.voz_nombre ? ` · voz ${_audEsc(p.voz_nombre)}` : ''}${p.precio_usd ? ` · USD ${Number(p.precio_usd).toFixed(2)}` : ''}
+        ${p.total_caracteres ? `${Number(p.total_caracteres).toLocaleString('es-AR')} caracteres · ` : ''}${caps.length} capítulo(s)${p.voz_nombre ? ` · voz ${_audEsc(p.voz_nombre)}` : ''}${p.precio_usd ? ` · USD ${Number(p.precio_usd).toFixed(2)}` : ''}${p.tono ? ` · tono ${_audEsc(p.tono)}, velocidad ${_audEsc(p.velocidad)}` : ''}
       </p>
       ${p.notas ? `<p class="mensaje-error" style="margin:0 0 8px;">${_audEsc(p.notas)}</p>` : ''}
       ${adv.length ? `<ul style="font-size:12px; color:#b26a00; margin:0 0 10px 18px;">${adv.map(a => `<li>${_audEsc(a)}</li>`).join('')}</ul>` : ''}
@@ -149,6 +149,7 @@ function _audTarjetaPedido(p) {
         ${puedePreparar ? `<button class="btn-secundario btn-sm" onclick="audPreparar('${p.id}')">⚙ ${trozos.length ? 'Volver a preparar manuscrito' : 'Preparar manuscrito'}</button>` : ''}
         ${puedeAprobar ? `<button class="btn-primario btn-sm" onclick="audAprobar('${p.id}')">▶ Aprobar y generar audio</button>` : ''}
         ${!['listo', 'cancelado'].includes(p.estado) && !trozos.some(t => t.estado === 'listo') ? `<button class="btn-secundario btn-sm" onclick="audCancelar('${p.id}')">Cancelar pedido</button>` : ''}
+        ${['borrador', 'en_revision', 'pendiente_pago'].includes(p.estado) ? (p.descuento_manual ? '<span style="font-size:12px; color:#1a7f37; align-self:center;">✔ Descuento de la feria habilitado a mano</span>' : `<button class="btn-secundario btn-sm" onclick="audDescuentoFeria('${p.id}')">Dar descuento de la feria</button>`) : ''}
         ${errores ? `<button class="btn-secundario btn-sm" onclick="audReintentarErrores('${p.id}')">↻ Reintentar los ${errores} con error</button>` : ''}
         ${p.estado === 'listo' && !p.mail_enviado_at ? `<button class="btn-primario btn-sm" onclick="audEntregar('${p.id}')" ${p.entregar_solicitado ? 'disabled' : ''}>${p.entregar_solicitado ? '📧 Entrega en camino…' : '📧 Entregar al autor'}</button>` : ''}
         ${p.estado === 'listo' && p.mail_enviado_at ? `<span style="font-size:12px; color:#1a7f37; align-self:center;">✔ Entregado al autor el ${new Date(p.mail_enviado_at).toLocaleDateString('es-AR')}</span>` : ''}
@@ -311,4 +312,12 @@ async function audAgregarPalabra(idPedido) {
   document.getElementById('aud-pal-' + idPedido).value = '';
   document.getElementById('aud-lec-' + idPedido).value = '';
   mostrarToast(`Agregada: ${palabra} → ${lectura}`, 'ok');
+}
+
+// Habilita a mano el descuento de la feria (otro mail o título distinto en Story Match)
+async function audDescuentoFeria(idPedido) {
+  if (!confirm('¿Habilitar el descuento de la feria para este pedido?')) return;
+  const { error } = await supabaseClient.from('audiolibro_pedidos').update({ descuento_manual: true }).eq('id', idPedido);
+  if (error) return alert(error.message);
+  cargarAudiolibrosAdmin(true);
 }
