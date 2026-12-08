@@ -513,7 +513,7 @@ function botonImpulsarCampanaHtml(c) {
  * Definición comercial de los planes de campaña (Select, Resistence y Complete
  * ya están habilitados para compra, igual que Impulso).
  * Impulso es el único con precio dinámico (tabla `configuracion`); los demás
- * tienen precio fijo definido acá (precioArs / precioUsd).
+ * salen de `configuracion` (los valores de acá son solo de respaldo).
  */
 const PLANES_CAMPANA_INFO = [
   {
@@ -604,7 +604,7 @@ async function abrirModalImpulsarCampana(idCampana) {
   const { data: config } = await supabaseClient
     .from('configuracion')
     .select('clave, valor')
-    .in('clave', ['IMPULSO_PRECIO_ARS', 'IMPULSO_PRECIO_USD', 'IMPULSO_DURACION_DIAS_SLIDER', 'IMPULSO_COMPATIBILIDAD_MINIMA', 'REFINE_PRECIO_ARS', 'REFINE_PRECIO_USD']);
+    .in('clave', ['SELECT_PRECIO_ARS', 'SELECT_PRECIO_USD', 'RESISTENCE_PRECIO_ARS', 'RESISTENCE_PRECIO_USD', 'COMPLETE_PRECIO_ARS', 'COMPLETE_PRECIO_USD', 'IMPULSO_PROMO_PCT', 'IMPULSO_PROMO_HASTA', 'IMPULSO_PRECIO_ARS', 'IMPULSO_PRECIO_USD', 'IMPULSO_DURACION_DIAS_SLIDER', 'IMPULSO_COMPATIBILIDAD_MINIMA', 'REFINE_PRECIO_ARS', 'REFINE_PRECIO_USD']);
   const val = (clave, fallback) => (config || []).find(c => c.clave === clave)?.valor ?? fallback;
   const precioArsImpulso = parseInt(val('IMPULSO_PRECIO_ARS', '6000'));
   const precioUsdImpulso = parseFloat(val('IMPULSO_PRECIO_USD', '4'));
@@ -613,13 +613,22 @@ async function abrirModalImpulsarCampana(idCampana) {
   const precioArsRefine = parseInt(val('REFINE_PRECIO_ARS', '23250'));
   const precioUsdRefine = parseFloat(val('REFINE_PRECIO_USD', '15'));
 
+  const preciosPlanes = {};
+  ['select', 'resistence', 'complete'].forEach(id => {
+    const ars = parseFloat(val(id.toUpperCase() + '_PRECIO_ARS'));
+    const usd = parseFloat(val(id.toUpperCase() + '_PRECIO_USD'));
+    if (ars && usd) preciosPlanes[id] = { precioArs: ars, precioUsd: usd };
+  });
+  const promoPct = Date.now() < Date.parse(val('IMPULSO_PROMO_HASTA', '')) ? parseInt(val('IMPULSO_PROMO_PCT', '0')) : 0;
+
   const creditos = await _obtenerCreditosDisponiblesAutor(user.id);
   const creditosTotales = creditos.reduce((acc, c) => acc + c.disponible, 0);
   const cuponesActivos = await _obtenerCuponesActivosAutor(user.id);
 
-  _ultimoContextoPlanesCampana = { idCampana, precioArsImpulso, precioUsdImpulso, precioArsRefine, precioUsdRefine, dias, compatMin, creditosTotales, cuponesActivos, nombreLibro: campana.nombreLibro, impulsosPorPlan: campana.impulsosPorPlan || {} };
+  _ultimoContextoPlanesCampana = { preciosPlanes, idCampana, precioArsImpulso, precioUsdImpulso, precioArsRefine, precioUsdRefine, dias, compatMin, creditosTotales, cuponesActivos, nombreLibro: campana.nombreLibro, impulsosPorPlan: campana.impulsosPorPlan || {} };
 
   if (body) body.innerHTML = `
+    ${promoPct ? `<p style="background:var(--rosa-claro); color:var(--bordo); border-radius:10px; padding:10px 12px; font-weight:700; text-align:center;">${promoPct}% OFF en todos los impulsos, hasta el domingo</p>` : ''}
     <div class="planes-campana-acordeon">
       ${PLANES_CAMPANA_INFO.map(p => _renderPlanCampanaItem(p, _ultimoContextoPlanesCampana)).join('')}
     </div>
@@ -629,13 +638,12 @@ async function abrirModalImpulsarCampana(idCampana) {
 let _ultimoContextoPlanesCampana = null;
 
 /**
- * Precio vigente de un plan de campaña. Impulso y Refine salen de la tabla
- * `configuracion`; los demás tienen precio fijo en PLANES_CAMPANA_INFO.
+ * Precio vigente de un plan de campaña. Todos salen de la tabla `configuracion`.
  */
 function _precioPlanCampana(plan, ctx) {
   if (plan.id === 'impulso') return { precioArs: ctx.precioArsImpulso, precioUsd: ctx.precioUsdImpulso };
   if (plan.id === 'refine') return { precioArs: ctx.precioArsRefine || plan.precioArs, precioUsd: ctx.precioUsdRefine || plan.precioUsd };
-  return { precioArs: plan.precioArs, precioUsd: plan.precioUsd };
+  return ctx.preciosPlanes?.[plan.id] || { precioArs: plan.precioArs, precioUsd: plan.precioUsd };
 }
 
 /**
