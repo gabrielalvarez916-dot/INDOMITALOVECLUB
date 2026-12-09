@@ -60,6 +60,7 @@ function _audaHtmlPrecio() {
       ${q.descuento_pct ? `<div class="auda-tachado">USD ${_audaUsd(q.usd_sin_descuento)} · ARS ${_audaNum(q.ars_sin_descuento)}</div>` : ''}
       <div class="auda-monto">USD ${_audaUsd(q.usd)}</div>
       <div class="auda-suave">o ARS ${_audaNum(q.ars)} con Mercado Pago</div>
+      <div class="auda-suave">La entrega es de 48 a 96 hs, dependiendo de la extensión del libro.</div>
       ${q.descuento_pct ? `<span class="auda-chip">${q.descuento_pct}% por estar en la Feria Indómita</span>`
         : q.promo_vigente ? `<div class="auda-feria">Cargá este libro en la Feria del Libro Indómita y tenés <strong>${q.promo_pct}% off</strong> hasta el ${hasta}. Usá el mismo mail y el mismo título.
           <a href="${AUDA_FERIA_URL}" target="_blank" rel="noopener">Ir a la feria</a></div>` : ''}
@@ -138,7 +139,7 @@ async function _audaPantallaInicio() {
   if (footer) footer.innerHTML = '<button type="button" class="btn-secundario" onclick="cerrarModales()">Cerrar</button>';
 
   body.innerHTML = `
-    ${_audaHero('Tu historia, ahora también se escucha', 'Subís el manuscrito, elegís la voz y recibís tu audiolibro por capítulos.')}
+    ${_audaHero('Tu historia, ahora también se escucha', 'Subís el manuscrito, elegís la voz y recibís tu audiolibro por capítulos. La entrega es de 48 a 96 hs, dependiendo de la extensión del libro.')}
     ${_audaPasos(0)}
     <div class="form-grupo">
       <label class="form-label">Nombre del libro</label>
